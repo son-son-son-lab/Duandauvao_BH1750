@@ -1,0 +1,63 @@
+menu "Application"
+
+    config APP_DEVICE_ID
+        string "Device ID"
+        default "esp32-bh1750-01"
+        help
+            Sent as "device_id" to the server. Do not use quotes or backslashes.
+
+    config APP_SAMPLE_PERIOD_MS
+        int "Sample period (ms)"
+        range 200 3600000
+        default 500
+
+    menu "Pins and I2C"
+        config APP_I2C_SDA_GPIO
+            int "I2C SDA GPIO"
+            default 21
+
+        config APP_I2C_SCL_GPIO
+            int "I2C SCL GPIO"
+            default 22
+
+        config APP_I2C_FREQ_HZ
+            int "I2C clock (Hz)"
+            default 100000
+
+        config APP_I2C_TIMEOUT_MS
+            int "I2C transfer timeout (ms)"
+            default 1000
+
+        config APP_BUTTON_MODE_GPIO
+            int "Sensor mode button GPIO"
+            default 18
+
+        config APP_BUTTON_WIFI_GPIO
+            int "Wi-Fi apply/retry button GPIO"
+            default 19
+    endmenu
+
+    menu "Network"
+        config APP_WIFI_MAX_RETRY
+            int "Maximum Wi-Fi retries"
+            range 1 20
+            default 5
+
+        config APP_SERVER_HOST
+            string "Server host"
+            default "my-computer"
+            help
+                mDNS host name of the computer running server.py (without .local),
+                or its IPv4 address.
+
+        config APP_SERVER_PORT
+            int "Server port"
+            range 1 65535
+            default 8000
+
+        config APP_HTTP_TIMEOUT_MS
+            int "HTTP timeout (ms)"
+            default 5000
+    endmenu
+
+endmenu

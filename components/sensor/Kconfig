@@ -1,0 +1,9 @@
+menu "Sensor"
+
+    config APP_BH1750_ADDR
+        hex "BH1750 I2C address"
+        default 0x23
+        help
+            0x23 when ADDR is low or floating, 0x5C when ADDR is high.
+
+endmenu

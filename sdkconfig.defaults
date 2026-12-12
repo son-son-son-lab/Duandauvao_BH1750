@@ -1,0 +1,4 @@
+# The default 1 MB app partition is almost full with Wi-Fi, HTTP and the console
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# Allow "log <tag> debug" from the console
+CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y

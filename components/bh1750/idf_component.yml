@@ -1,0 +1,5 @@
+version: "1.0.0"
+description: Portable C driver for the ROHM BH1750 ambient light sensor, with an ESP-IDF port
+license: Apache-2.0
+dependencies:
+  idf: ">=5.3"
