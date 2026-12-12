@@ -15,7 +15,7 @@ BH1750 --I2C--> ESP32 --HTTP POST--> server/server.py --> PostgreSQL
 ```
 ├── main/                 Application wiring only (app_main.c)
 ├── components/
-│   ├── bh1750/           Portable driver + ESP-IDF port, example, host test
+│   ├── bh1750/           Portable driver + ESP-IDF port, example
 │   ├── sensor/           Product-independent sensor interface and backends
 │   ├── i2c_bus/          I2C master helper
 │   ├── buttons/          Debounced push buttons
