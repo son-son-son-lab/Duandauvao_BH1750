@@ -23,7 +23,6 @@ BH1750 --I2C--> ESP32 --HTTP POST--> server/server.py --> PostgreSQL
 │   ├── telemetry/        HTTP JSON upload, mDNS
 │   └── app_console/      Serial commands
 ├── server/               Python server and dashboard
-└── docs/                 Vietnamese guide
 ```
 
 ## How to use
