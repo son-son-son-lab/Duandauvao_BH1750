@@ -45,7 +45,7 @@ menu "Application"
 
         config APP_SERVER_HOST
             string "Server host"
-            default "my-computer"
+            default "skimamvabidi"
             help
                 mDNS host name of the computer running server.py (without .local),
                 or its IPv4 address.

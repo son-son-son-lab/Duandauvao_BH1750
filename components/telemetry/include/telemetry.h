@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Son
+ * SPDX-FileCopyrightText: 2026 Nguyễn Hữu Trung Sơn
  *
  * SPDX-License-Identifier: Apache-2.0
  */
