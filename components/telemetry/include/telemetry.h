@@ -9,10 +9,6 @@
 #include <stdint.h>
 #include "esp_err.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 typedef struct {
     const char *host;       /*!< mDNS host name (without .local) or IPv4 address */
     uint16_t port;
@@ -25,7 +21,3 @@ esp_err_t telemetry_init(const telemetry_config_t *config);
 
 /** POST a JSON document. Succeeds on any 2xx answer. */
 esp_err_t telemetry_post_json(const char *json);
-
-#ifdef __cplusplus
-}
-#endif

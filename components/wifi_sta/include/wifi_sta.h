@@ -10,10 +10,6 @@
 #include <stdint.h>
 #include "esp_err.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 /** Start Wi-Fi and connect with the saved credentials, if any. NVS must be initialized. */
 esp_err_t wifi_sta_init(uint8_t max_retry);
 
@@ -25,7 +21,3 @@ esp_err_t wifi_sta_apply(void);
 
 /** True once an IP address has been obtained. */
 bool wifi_sta_is_connected(void);
-
-#ifdef __cplusplus
-}
-#endif

@@ -16,10 +16,6 @@
 #include "esp_err.h"
 #include "driver/i2c_master.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #define SENSOR_MAX_CHANNELS 4
 
 /** One measured quantity */
@@ -68,7 +64,3 @@ const char *sensor_mode_name(const sensor_t *sensor);
  */
 esp_err_t sensor_reading_to_json(const sensor_reading_t *reading, const char *device_id,
                                  const char *mode, char *buf, size_t size);
-
-#ifdef __cplusplus
-}
-#endif

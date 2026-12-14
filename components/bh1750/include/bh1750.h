@@ -16,10 +16,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
-
 #define BH1750_I2C_ADDR_LOW     0x23    /*!< ADDR pin low or floating */
 #define BH1750_I2C_ADDR_HIGH    0x5C    /*!< ADDR pin high */
 
@@ -85,7 +81,3 @@ const char *bh1750_mode_to_str(bh1750_mode_t mode);
 
 /** Status code name, for logging. */
 const char *bh1750_status_to_str(bh1750_status_t status);
-
-#ifdef __cplusplus
-}
-#endif
