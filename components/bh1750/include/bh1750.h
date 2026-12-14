@@ -8,8 +8,7 @@
  * @brief Portable driver for the ROHM BH1750FVI ambient light sensor.
  *
  * The driver has no platform dependency. I2C and delay functions are injected
- * through @ref bh1750_hal_t, so it can run on any MCU or in a host unit test.
- * A ready-made ESP-IDF binding is provided in port/esp.
+ * through @ref bh1750_hal_t, so it can run on any MCU.
  */
 #pragma once
 

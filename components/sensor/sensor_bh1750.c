@@ -4,10 +4,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 /* sensor.h backend for the BH1750 */
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/i2c_master.h"
 #include "esp_check.h"
+#include "esp_log.h"
 #include "sdkconfig.h"
 #include "bh1750.h"
-#include "bh1750_esp.h"
 #include "i2c_bus.h"
 #include "sensor.h"
 
@@ -15,11 +18,38 @@ static const char *TAG = "sensor_bh1750";
 
 typedef struct {
     bh1750_dev_t dev;
-    bh1750_esp_ctx_t esp;
+    i2c_master_dev_handle_t i2c_dev;
+    int timeout_ms;
     bh1750_mode_t mode;
 } backend_t;
 
 static backend_t s_backend;
+
+static int esp_i2c_write(void *ctx, const uint8_t *data, size_t len)
+{
+    const backend_t *b = ctx;
+    esp_err_t err = i2c_master_transmit(b->i2c_dev, data, len, b->timeout_ms);
+    if (err != ESP_OK) {
+        ESP_LOGD(TAG, "write 0x%02x: %s", data[0], esp_err_to_name(err));
+    }
+    return err == ESP_OK ? 0 : -1;
+}
+
+static int esp_i2c_read(void *ctx, uint8_t *data, size_t len)
+{
+    const backend_t *b = ctx;
+    esp_err_t err = i2c_master_receive(b->i2c_dev, data, len, b->timeout_ms);
+    if (err != ESP_OK) {
+        ESP_LOGD(TAG, "read: %s", esp_err_to_name(err));
+    }
+    return err == ESP_OK ? 0 : -1;
+}
+
+static void esp_delay_ms(void *ctx, uint32_t ms)
+{
+    (void)ctx;
+    vTaskDelay(pdMS_TO_TICKS(ms) + 1);
+}
 
 static esp_err_t to_esp_err(bh1750_status_t st)
 {
@@ -33,7 +63,12 @@ static esp_err_t to_esp_err(bh1750_status_t st)
 
 static esp_err_t start(backend_t *b)
 {
-    const bh1750_hal_t hal = bh1750_esp_hal(&b->esp);
+    const bh1750_hal_t hal = {
+        .i2c_write = esp_i2c_write,
+        .i2c_read = esp_i2c_read,
+        .delay_ms = esp_delay_ms,
+        .ctx = b,
+    };
     return to_esp_err(bh1750_init(&b->dev, &hal, b->mode));
 }
 
@@ -83,9 +118,9 @@ esp_err_t sensor_create(i2c_master_bus_handle_t bus, sensor_t *out)
     ESP_RETURN_ON_FALSE(bus && out, ESP_ERR_INVALID_ARG, TAG, "invalid argument");
 
     s_backend.mode = BH1750_MODE_CONT_H;
-    s_backend.esp.timeout_ms = CONFIG_APP_I2C_TIMEOUT_MS;
+    s_backend.timeout_ms = CONFIG_APP_I2C_TIMEOUT_MS;
     ESP_RETURN_ON_ERROR(i2c_bus_add_device(bus, CONFIG_APP_BH1750_ADDR, CONFIG_APP_I2C_FREQ_HZ,
-                                           &s_backend.esp.i2c_dev),
+                                           &s_backend.i2c_dev),
                         TAG, "cannot add I2C device");
 
     *out = (sensor_t) {.name = "BH1750", .ops = &s_ops, .ctx = &s_backend};

@@ -8,8 +8,10 @@ Portable C driver for the ROHM BH1750FVI ambient light sensor.
 | --- | --- |
 | `include/bh1750.h` | Public API, no platform dependency |
 | `private_include/` | Opcodes and timings |
-| `port/esp/` | ESP-IDF `i2c_master` binding |
-| `examples/basic/` | Minimal ESP-IDF project |
+| `examples/basic/` | Minimal ESP-IDF project with I2C callbacks |
+
+The firmware's ESP-IDF I2C callbacks are implemented in
+`components/sensor/sensor_bh1750.c`; the standalone example provides its own.
 
 ## Porting to another platform
 
