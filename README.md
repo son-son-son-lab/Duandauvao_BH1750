@@ -39,6 +39,10 @@ An ESP32 board, a BH1750 module and two push buttons.
 | Mode button (to GND) | 18 |
 | Wi-Fi button (to GND) | 19 |
 
+### mDNS
+
+Run `idf.py add-dependency espressif/mdns`
+
 ### Configure
 
 Start the server first (see [server/README.md](server/README.md)), then run
