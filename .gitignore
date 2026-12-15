@@ -1,0 +1,17 @@
+# ESP-IDF build output
+/build/
+
+# Local ESP-IDF configuration (keep sdkconfig.defaults in version control)
+/sdkconfig
+/sdkconfig.old
+
+# ESP-IDF Component Manager downloads
+/managed_components/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# macOS
+.DS_Store
